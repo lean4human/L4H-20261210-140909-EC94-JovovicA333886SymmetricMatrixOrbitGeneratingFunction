@@ -24,6 +24,30 @@
           "value": "该恒等式给出一个显式有理生成函数，其系数对每个公共行列和计数含对称代表元的矩阵轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "Margin zero has exactly the all-zero matrix, which is symmetric. The displayed fraction has constant coefficient one.",
+        "correspondence": {
+          "conclusion": "The qualifying orbit count equals the coefficient of the proposed rational ordinary generating function in each degree.",
+          "correspondence": "Fin 4, the common-margin subtype, the product permutation action, and the quantified coefficient equality implement the corresponding source clauses.",
+          "definitions": "The frozen statement and Lean use natural matrix entries, independent row and column permutations, and orbit classes with a symmetric witness.",
+          "hypotheses": "The matrices are four by four, and all row and column sums equal the same arbitrary natural margin.",
+          "reviewer": "site-review-fW5E1X7f_y9ZX9WYvB7YxTh3kA7_fBN3Lc7lQmcE6pU",
+          "scope": "The statement and theorem concern Jovovic’s A333886 conjecture in dimension four.",
+          "source_statement": "OEIS A333886 gives the matrix class in its title, the starting degree in OFFSET, and Jovovic’s rational identity in FORMULA."
+        },
+        "dependencies": "Mathlib supplies finite indices, finite sums, permutation actions and formal power series. The fixed TrureTuring declaration supplies the proof citation.",
+        "domains": "The indices are the four positions, the margin and matrix entries are natural numbers, and the series has rational coefficients.",
+        "evidence": {
+          "audit_sha256": "ca913c624b0193e03cd2fa13a9c76188f84ad16a3bc8d9ca6bd5639142aa07bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf6d3f77e3ff2d09ecbde3cf3fdf7c34a2e34a7be9a39c7a9cadbe5d8d7cebc2"
+        },
+        "nonvacuity": "For every natural margin n, the matrix with n at each diagonal position supplies a qualifying orbit.",
+        "preparer": "site-publication-5d93a4753a8546ed5340f2d49bc2d85246322f77",
+        "reviewer": "site-review-fW5E1X7f_y9ZX9WYvB7YxTh3kA7_fBN3Lc7lQmcE6pU",
+        "source_sha256": "7edab27e811f696ca8f4c60e66f8219369f90e4122caa9dde6e612405275e5b0",
+        "target_digest": "873fe4fbadc779c02d685ede4ab9cbae6adba50bb3354e77136445c5a14b7256"
+      },
       "source": {
         "authors": [
           "Vladeta Jovovic"
@@ -34,7 +58,7 @@
         "revision": "5d93a4753a8546ed5340f2d49bc2d85246322f77",
         "sha256": "7edab27e811f696ca8f4c60e66f8219369f90e4122caa9dde6e612405275e5b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "873fe4fbadc779c02d685ede4ab9cbae6adba50bb3354e77136445c5a14b7256"
     }
   }
