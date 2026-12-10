@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $M_n$ be the set of $4\\times4$ matrices with nonnegative integer entries whose row sums and column sums are all $n$.",
+      "id": "matrix-fibers",
+      "lean_fragment": "private abbrev A333886Index := Fin 4\nprivate abbrev A333886Perm := Equiv.Perm A333886Index\nprivate abbrev A333886Matrix := A333886Index → A333886Index → ℕ\n\nprivate def a333886Margins (n : ℕ) (A : A333886Matrix) : Prop :=\n  (∀ i, ∑ j, A i j = n) ∧ (∀ j, ∑ i, A i j = n)\n\nabbrev A333886TargetMargin (n : ℕ) := {A : A333886Matrix // a333886Margins n A}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two matrices $A,B\\in M_n$ lie in the same orbit if there are permutations $\\sigma,\\tau\\in S_4$, chosen independently, with $B_{ij}=A_{\\sigma(i),\\tau(j)}$ for all $i,j\\in\\{1,2,3,4\\}$.",
+      "id": "independent-permutations",
+      "lean_fragment": "-- The two permutations act independently on rows and columns.\nlocal instance a333886TargetAction (n : ℕ) :\n    MulAction (A333886Perm × A333886Perm) (A333886TargetMargin n) where\n  smul g A := ⟨a333886Relabel g.1.symm g.2.symm A.val, a333886RelabelMargins A _ _⟩\n  one_smul A := rfl\n  mul_smul g h A := by\n    apply Subtype.ext\n    funext i j\n    rfl\n\nabbrev A333886TargetOrbit (n : ℕ) :=\n  Quotient (MulAction.orbitRel (A333886Perm × A333886Perm) (A333886TargetMargin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the number of these orbits containing at least one matrix $B$ with $B_{ij}=B_{ji}$ for every $i,j$.",
+      "id": "symmetric-representatives",
+      "lean_fragment": "    (Nat.card {ω : A333886TargetOrbit n // ∃ B : A333886TargetMargin n,\n      Quotient.mk _ B = ω ∧ ∀ i j : Fin 4, B.val i j = B.val j i} : ℚ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{n=0}^{\\infty}a(n)x^n=\\frac{1-2x+4x^{2}-x^{3}+9x^{4}+x^{5}+12x^{6}+6x^{8}-x^{9}+x^{10}}{(1-x)^3(1-x^2)(1-x^3)^2(1-x^4)}.\n$$",
+      "id": "ordinary-generating-function",
+      "lean_fragment": "noncomputable def a333886TargetNumerator : PowerSeries ℚ :=\n  let x : PowerSeries ℚ := PowerSeries.X\n  1 - 2*x + 4*x^2 - x^3 + 9*x^4 + x^5 + 12*x^6 + 6*x^8 - x^9 + x^10\n\nnoncomputable def a333886TargetDenominator : PowerSeries ℚ :=\n  let x : PowerSeries ℚ := PowerSeries.X\n  (1 - x)^3 * (1 - x^2) * (1 - x^3)^2 * (1 - x^4)\n\nnoncomputable def a333886TargetSeries : PowerSeries ℚ :=\n  a333886TargetNumerator * PowerSeries.invOfUnit a333886TargetDenominator 1\n\n-- Each orbit contributes once if it has a symmetric representative.\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (Nat.card {ω : A333886TargetOrbit n // ∃ B : A333886TargetMargin n,\n      Quotient.mk _ B = ω ∧ ∀ i j : Fin 4, B.val i j = B.val j i} : ℚ) =\n      PowerSeries.coeff n a333886TargetSeries",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The range of $n$ includes $0$. The identity is interpreted in the rational formal power series ring $\\mathbb{Q}[[x]]$. The denominator has constant coefficient $1$, so its inverse exists in that ring.",
+      "id": "formal-context-and-zero",
+      "lean_fragment": "noncomputable def a333886TargetDenominator : PowerSeries ℚ :=\n  let x : PowerSeries ℚ := PowerSeries.X\n  (1 - x)^3 * (1 - x^2) * (1 - x^3)^2 * (1 - x^4)\n\nnoncomputable def a333886TargetSeries : PowerSeries ℚ :=\n  a333886TargetNumerator * PowerSeries.invOfUnit a333886TargetDenominator 1\n\n-- Each orbit contributes once if it has a symmetric representative.\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (Nat.card {ω : A333886TargetOrbit n // ∃ B : A333886TargetMargin n,\n      Quotient.mk _ B = ω ∧ ∀ i j : Fin 4, B.val i j = B.val j i} : ℚ) =\n      PowerSeries.coeff n a333886TargetSeries",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d93a4753a8546ed5340f2d49bc2d85246322f77",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the rational generating function as a coefficient equality for every natural margin, including zero.",
+      "credit": "Andrew Howroyd authored the OEIS sequence on April 8, 2020. Vladeta Jovovic conjectured the series on November 25, 2026. TrureTuring supplies the fixed Lean theorem.",
+      "motivation": "The sequence enumerates orbits of four-by-four matrices with symmetric representatives as the common row and column sum varies.",
+      "statement": "For each nonnegative integer $n$, let $M_n$ be the set of $4\\times4$ matrices with nonnegative integer entries whose row sums and column sums are all $n$. Two matrices $A,B\\in M_n$ lie in the same orbit if there are permutations $\\sigma,\\tau\\in S_4$, chosen independently, with $B_{ij}=A_{\\sigma(i),\\tau(j)}$ for all $i,j\\in\\{1,2,3,4\\}$. Let $a(n)$ be the number of these orbits containing at least one matrix $B$ with $B_{ij}=B_{ji}$ for every $i,j$. Is the following ordinary generating-function identity true?\n\n$$\n\\sum_{n=0}^{\\infty}a(n)x^n=\\frac{1-2x+4x^{2}-x^{3}+9x^{4}+x^{5}+12x^{6}+6x^{8}-x^{9}+x^{10}}{(1-x)^3(1-x^2)(1-x^3)^2(1-x^4)}.\n$$",
+      "title": "Vladeta Jovovic’s generating-function conjecture for OEIS A333886"
+    },
+    "zh": {
+      "contribution": "Lean 把所给有理生成函数写成逐系数等式，覆盖包括零在内的每个非负公共行列和。",
+      "credit": "Andrew Howroyd 于 2020 年建立数列，Vladeta Jovovic 于 2026 年提出生成函数猜想。固定 Lean 定理由 TrureTuring 提供。",
+      "motivation": "该数列随公共行列和变化，计数含有对称代表元的四阶矩阵轨道。",
+      "statement": "对每个非负整数 $n$，令 $M_n$ 为所有 $4\\times4$ 的非负整数矩阵构成的集合，其中每个矩阵的各行与各列之和均为 $n$。若存在独立选取的排列 $\\sigma,\\tau\\in S_4$，使得对所有 $i,j\\in\\{1,2,3,4\\}$ 均有 $B_{ij}=A_{\\sigma(i),\\tau(j)}$，则称 $A,B\\in M_n$ 属于同一个轨道。令 $a(n)$ 为至少含有一个对称矩阵 $B$ 的轨道数，即这样的 $B$ 满足对所有 $i,j$ 都有 $B_{ij}=B_{ji}$。下列普通生成函数恒等式是否成立？\n\n$$\n\\sum_{n=0}^{\\infty}a(n)x^n=\\frac{1-2x+4x^{2}-x^{3}+9x^{4}+x^{5}+12x^{6}+6x^{8}-x^{9}+x^{10}}{(1-x)^3(1-x^2)(1-x^3)^2(1-x^4)}.\n$$",
+      "title": "Vladeta Jovovic 关于 OEIS A333886 的生成函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-140909-EC94-JovovicA333886SymmetricMatrixOrbitGeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "Margin zero has exactly the all-zero matrix, which is symmetric. The displayed fraction has constant coefficient one.",
+    "correspondence": {
+      "conclusion": "The qualifying orbit count equals the coefficient of the proposed rational ordinary generating function in each degree.",
+      "correspondence": "Fin 4, the common-margin subtype, the product permutation action, and the quantified coefficient equality implement the corresponding source clauses.",
+      "definitions": "The frozen statement and Lean use natural matrix entries, independent row and column permutations, and orbit classes with a symmetric witness.",
+      "hypotheses": "The matrices are four by four, and all row and column sums equal the same arbitrary natural margin.",
+      "reviewer": "site-review-fW5E1X7f_y9ZX9WYvB7YxTh3kA7_fBN3Lc7lQmcE6pU",
+      "scope": "The statement and theorem concern Jovovic’s A333886 conjecture in dimension four.",
+      "source_statement": "OEIS A333886 gives the matrix class in its title, the starting degree in OFFSET, and Jovovic’s rational identity in FORMULA."
+    },
+    "dependencies": "Mathlib supplies finite indices, finite sums, permutation actions and formal power series. The fixed TrureTuring declaration supplies the proof citation.",
+    "domains": "The indices are the four positions, the margin and matrix entries are natural numbers, and the series has rational coefficients.",
+    "nonvacuity": "For every natural margin n, the matrix with n at each diagonal position supplies a qualifying orbit.",
+    "preparer": "site-publication-5d93a4753a8546ed5340f2d49bc2d85246322f77",
+    "reviewer": "site-review-fW5E1X7f_y9ZX9WYvB7YxTh3kA7_fBN3Lc7lQmcE6pU",
+    "source_sha256": "7edab27e811f696ca8f4c60e66f8219369f90e4122caa9dde6e612405275e5b0",
+    "target_digest": "873fe4fbadc779c02d685ede4ab9cbae6adba50bb3354e77136445c5a14b7256"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladeta Jovovic"
+    ],
+    "locator": "OEIS A333886, FORMULA, the line beginning “Conjecture: G.f.” and signed Vladeta Jovovic, Nov 25 2026. The sequence title and OFFSET 0,3 specify the objects and first index.",
+    "path": "README.md",
+    "prior_credit": "Andrew Howroyd defined the sequence and Vladeta Jovovic conjectured its generating function. TrureTuring proved the coefficient identity for every natural margin in A333886.source_identity_literal at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "5d93a4753a8546ed5340f2d49bc2d85246322f77",
+    "sha256": "7edab27e811f696ca8f4c60e66f8219369f90e4122caa9dde6e612405275e5b0"
+  },
+  "source_digest": "7edab27e811f696ca8f4c60e66f8219369f90e4122caa9dde6e612405275e5b0",
+  "sources": {
+    "README.md": {
+      "sha256": "7edab27e811f696ca8f4c60e66f8219369f90e4122caa9dde6e612405275e5b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate abbrev A333886Index := Fin 4\nprivate abbrev A333886Perm := Equiv.Perm A333886Index\nprivate abbrev A333886Matrix := A333886Index → A333886Index → ℕ\n\nprivate def a333886Margins (n : ℕ) (A : A333886Matrix) : Prop :=\n  (∀ i, ∑ j, A i j = n) ∧ (∀ j, ∑ i, A i j = n)\n\nabbrev A333886TargetMargin (n : ℕ) := {A : A333886Matrix // a333886Margins n A}\n\nprivate def a333886Relabel (p q : A333886Perm) (A : A333886Matrix) : A333886Matrix :=\n  fun i j => A (p i) (q j)\n\nprivate theorem a333886RelabelMargins {n : ℕ} (A : A333886TargetMargin n)\n    (p q : A333886Perm) : a333886Margins n (a333886Relabel p q A.val) := by\n  constructor\n  · intro i\n    exact (Equiv.sum_comp q (A.val (p i))).trans (A.property.1 (p i))\n  · intro j\n    exact (Equiv.sum_comp p (fun i => A.val i (q j))).trans (A.property.2 (q j))\n\n-- The two permutations act independently on rows and columns.\nlocal instance a333886TargetAction (n : ℕ) :\n    MulAction (A333886Perm × A333886Perm) (A333886TargetMargin n) where\n  smul g A := ⟨a333886Relabel g.1.symm g.2.symm A.val, a333886RelabelMargins A _ _⟩\n  one_smul A := rfl\n  mul_smul g h A := by\n    apply Subtype.ext\n    funext i j\n    rfl\n\nabbrev A333886TargetOrbit (n : ℕ) :=\n  Quotient (MulAction.orbitRel (A333886Perm × A333886Perm) (A333886TargetMargin n))\n\nnoncomputable def a333886TargetNumerator : PowerSeries ℚ :=\n  let x : PowerSeries ℚ := PowerSeries.X\n  1 - 2*x + 4*x^2 - x^3 + 9*x^4 + x^5 + 12*x^6 + 6*x^8 - x^9 + x^10\n\nnoncomputable def a333886TargetDenominator : PowerSeries ℚ :=\n  let x : PowerSeries ℚ := PowerSeries.X\n  (1 - x)^3 * (1 - x^2) * (1 - x^3)^2 * (1 - x^4)\n\nnoncomputable def a333886TargetSeries : PowerSeries ℚ :=\n  a333886TargetNumerator * PowerSeries.invOfUnit a333886TargetDenominator 1\n\n-- Each orbit contributes once if it has a symmetric representative.\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (Nat.card {ω : A333886TargetOrbit n // ∃ B : A333886TargetMargin n,\n      Quotient.mk _ B = ω ∧ ∀ i j : Fin 4, B.val i j = B.val j i} : ℚ) =\n      PowerSeries.coeff n a333886TargetSeries\n",
+    "state": "preparing",
+    "target_digest": "873fe4fbadc779c02d685ede4ab9cbae6adba50bb3354e77136445c5a14b7256"
+  },
+  "target_id": "proposition"
+}

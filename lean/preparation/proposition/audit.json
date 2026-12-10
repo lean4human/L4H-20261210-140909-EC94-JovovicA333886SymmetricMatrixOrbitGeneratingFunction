@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At margin zero, nonnegative entries and zero row sums force the all-zero matrix.",
+      "clause": "matrix-fibers",
+      "conclusion": "The margin subtype is exactly the set M_n used to form the orbits.",
+      "definitions": "Fin 4 supplies four rows and four columns, and the matrix entries are natural numbers.",
+      "dependencies": "Mathlib supplies Fin, the finite sums, and the natural numbers used in the subtype.",
+      "hypotheses": "Every row sum and every column sum must equal the same natural number n.",
+      "nonvacuity": "At every natural margin n, the matrix with all diagonal entries n belongs to M_n.",
+      "quantifiers": "The initial phrase quantifies over every natural margin, and both finite sums quantify over all positions.",
+      "scope_and_credit": "The A333886 title fixes size four and common margins. The AUTHOR line credits Andrew Howroyd.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity permutations witness a self-relabeling, including for the zero-margin matrix.",
+      "clause": "independent-permutations",
+      "conclusion": "The quotient identifies precisely the matrices related by a row permutation and a column permutation.",
+      "definitions": "The orbit relation comes from the product action of two permutation groups on four positions.",
+      "dependencies": "Inversion of each permutation is bijective, so using inverses for the left action gives the same orbit relation.",
+      "hypotheses": "Both matrices lie in one margin fiber, whose margins are preserved by independent relabeling.",
+      "nonvacuity": "Every matrix has an orbit, and the two permutation factors admit independent choices.",
+      "quantifiers": "There exist two independently chosen permutations whose relabeling equation holds at every position.",
+      "scope_and_credit": "The OEIS title gives row and column permutations, and the fixed archive spells out the independent factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At margin zero the all-zero matrix is symmetric and witnesses the sole orbit.",
+      "clause": "symmetric-representatives",
+      "conclusion": "Each qualifying orbit contributes one to Nat.card, even when several symmetric matrices witness qualification.",
+      "definitions": "The counted type is the subtype of orbit classes satisfying the existential symmetric-representative predicate.",
+      "dependencies": "Every entry is bounded by n, so the matrix fiber, its quotient, and the counted subtype are finite.",
+      "hypotheses": "The witness belongs to the same margin fiber and its quotient class equals the orbit under consideration.",
+      "nonvacuity": "At each margin, the matrix with diagonal entries n is symmetric and supplies a qualifying orbit.",
+      "quantifiers": "Each qualifying orbit admits some member whose entries are symmetric at every pair of indices.",
+      "scope_and_credit": "The count follows the A333886 symmetric matrix title and the fixed archive interpretation by existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the series coefficient is one because the numerator and denominator both have constant coefficient one.",
+      "clause": "ordinary-generating-function",
+      "conclusion": "In each degree, the orbit cardinality cast to the rationals equals the corresponding coefficient of the displayed fraction.",
+      "definitions": "The numerator retains ten displayed monomials through degree ten. The denominator factor multiplicities are three, one, two, one.",
+      "dependencies": "PowerSeries.X denotes x, and PowerSeries.coeff reads the coefficient indexed by the given natural degree.",
+      "hypotheses": "The formal interpretation uses rational coefficients and a denominator with constant coefficient one.",
+      "nonvacuity": "The coefficient family is defined for every natural n and already has its degree-zero instance.",
+      "quantifiers": "The displayed ordinary series starts at zero, and the Lean equality holds in every natural degree.",
+      "scope_and_credit": "The FORMULA entry credits Vladeta Jovovic for the conjectured identity on November 25, 2026.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero matrix is the sole matrix at margin zero, yielding coefficient one on both sides.",
+      "clause": "formal-context-and-zero",
+      "conclusion": "Multiplying the numerator by the inverse with constant unit one gives the fraction used by the coefficient equality.",
+      "definitions": "Each denominator factor has constant coefficient one in the rational formal power series ring.",
+      "dependencies": "The target relies on Mathlib formal power series, the coefficient-ring unit one, and natural coefficient degrees.",
+      "hypotheses": "The inverse exists because the denominator has a unit constant coefficient, as follows from the displayed factors.",
+      "nonvacuity": "Each higher margin has a symmetric diagonal witness, and the formal right-hand series exists in every degree.",
+      "quantifiers": "The natural-number quantifier includes zero and ranges over all finite margins.",
+      "scope_and_credit": "The OEIS offset establishes the starting degree, and the fixed archive specifies the rational formal interpretation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf6d3f77e3ff2d09ecbde3cf3fdf7c34a2e34a7be9a39c7a9cadbe5d8d7cebc2",
+  "repository": "lean4human/L4H-20261210-140909-EC94-JovovicA333886SymmetricMatrixOrbitGeneratingFunction",
+  "reviewer_operation": "site-review-fW5E1X7f_y9ZX9WYvB7YxTh3kA7_fBN3Lc7lQmcE6pU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The title of OEIS A333886 fixes the size, entries, margins, symmetry and row and column relabeling. The fixed archive specifies independent relabeling and the existential representative reading. OFFSET supplies degree zero. The FORMULA line supplies every signed numerator term and all four denominator factors. The frozen target expresses the resulting rational formal series equality in each natural degree.",
+  "source_digest": "7edab27e811f696ca8f4c60e66f8219369f90e4122caa9dde6e612405275e5b0",
+  "target_id": "proposition"
+}
